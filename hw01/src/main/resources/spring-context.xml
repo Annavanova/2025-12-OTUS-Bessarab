@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns="http://www.springframework.org/schema/beans"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+        http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+<!--    <context:property-placeholder/>-->
+
+    <!-- Бин для чтения вопросов -->
+    <bean id="questionDao" class="ru.otus.hw.dao.CsvQuestionDao">
+        <constructor-arg name="csvFileName" value="questions.csv"/>
+    </bean>
+
+    <!-- Бин для ввода-вывода -->
+    <bean id="ioService" class="ru.otus.hw.service.StreamsIOService">
+        <constructor-arg name="in" value="#{T(java.lang.System).in}"/>
+        <constructor-arg name="out" value="#{T(java.lang.System).out}"/>
+    </bean>
+
+    <!-- Бин для тестирования -->
+    <bean id="testService" class="ru.otus.hw.service.TestServiceImpl">
+        <constructor-arg name="questionDao" ref="questionDao"/>
+        <constructor-arg name="ioService" ref="ioService"/>
+    </bean>
+
+    <!-- Старые бины (из заготовки) -->
+    <bean id="personDao" class="ru.otus.hw.dao.PersonDaoImpl"/>
+    <bean id="personService" class="ru.otus.hw.service.PersonServiceImpl">
+        <constructor-arg name="dao" ref="personDao"/>
+    </bean>
+
+</beans>
